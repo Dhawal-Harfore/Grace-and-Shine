@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking - Grace & Shine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: linear-gradient(120deg, #271e17 0%, #6f4e37 70%, #14100e 100%);
+      color: #F2E9DC;
+      min-height: 100vh;
+      margin: 0;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 60px 24px;
+      background: linear-gradient(90deg, #26221c, #a98d4c 80%);
+      box-shadow: 0 4px 24px #2B211B;
+    }
+    .title-block { text-align: left; }
+    .main-title {
+      font-family: 'Lora', serif;
+      font-size: 2.6em;
+      font-weight: 700;
+      color: #FFD700;
+      letter-spacing: 1.7px;
+      margin: 0 0 4px 0;
+    }
+    .subtitle {
+      font-size: 1.1em;
+      color: #f5e1b0;
+      font-family: 'Montserrat', serif;
+      font-style: italic;
+      margin: 0;
+    }
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #f8e2ba;
+      font-size: 1.02em;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(44,34,28,0.88);
+      box-shadow: 0 1px 4px #0008;
+      transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+    }
+    nav a.active, nav a:hover {
+      background: #FFD700;
+      color: #171005;
+      box-shadow: 0 4px 18px #FFD70077;
+    }
+    .page-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px 60px;
+    }
+    .booking-card {
+      background: #2B211B;
+      border-radius: 20px;
+      padding: 32px 26px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 8px 40px #bc906444;
+    }
+    h1 {
+      font-family: 'Lora', serif;
+      color: #FFD700;
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    p.subtext {
+      text-align: center;
+      color: #bca47e;
+      margin-top: 0;
+      margin-bottom: 22px;
+      font-size: 0.95em;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      color: #E5D4B6;
+      font-size: 0.95em;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #bc9064;
+      border-radius: 10px;
+      background: #1c1410;
+      color: #F2E9DC;
+      font-size: 0.98em;
+      font-family: 'Montserrat', sans-serif;
+      box-sizing: border-box;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #FFD700;
+      box-shadow: 0 0 8px #FFD70044;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+    .time-row {
+      display: flex;
+      gap: 10px;
+    }
+    .time-row > div {
+      flex: 1;
+    }
+    .btn-submit, .btn-logout {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 11px;
+      font-size: 1.05em;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      margin-top: 6px;
+      transition: background 0.15s;
+    }
+    .btn-submit {
+      background: linear-gradient(90deg, #FFD700 10%, #bc9064 90%);
+      color: #201810;
+    }
+    .btn-submit:hover {
+      background: linear-gradient(90deg, #bc9064 40%, #FFD700 100%);
+      color: #fde9cd;
+    }
+    .btn-logout {
+      background: linear-gradient(90deg, #dc3545 10%, #a71e2a 90%);
+      color: white;
+      margin-top: 12px;
+      display: none; /* Success ke baad dikhayenge */
+    }
+    .btn-logout:hover {
+      background: linear-gradient(90deg, #c82333 10%, #921a23 90%);
+    }
+    #bookingResult {
+      display: none;
+      margin-top: 14px;
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.95em;
+      font-weight: 500;
+    }
+    .success { background: rgba(40,167,69,0.2); color: #90EE90; border: 1px solid #28a745; }
+    .error { background: rgba(220,53,69,0.2); color: #ff6b6b; border: 1px solid #dc3545; }
+    @media (max-width: 900px) {
+      header { flex-direction: column; align-items: flex-start; padding: 20px 18px; }
+      nav { flex-wrap: wrap; justify-content: center; width: 100%; }
+      .page-wrapper { padding: 30px 16px 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-block">
+      <div class="main-title">Grace & Shine</div>
+      <div class="subtitle">Hairmakeoverby Nishi</div>
+    </div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="login.html">Login</a>
+      <a href="booking.html" class="active">Booking</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="feedback.html">Feedback</a>
+    </nav>
+  </header>
+
+  <div class="page-wrapper">
+    <div class="booking-card">
+      <h1>Book Your Appointment</h1>
+      <p class="subtext">Fill in your details and we will confirm your slot.</p>
+      
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" required placeholder="Enter your full name">
+        </div>
+
+        <!-- ✅ FIXED: ONLY 1 PHONE FIELD -->
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="phone" maxlength="10" required 
+                 placeholder="Enter 10-digit number (9876543210)">
+        </div>
+
+        <div class="form-group">
+          <label for="service">Select Service *</label>
+          <select id="service" name="service" required>
+            <option value="">-- Select service --</option>
+            <option value="Sider">Sider Hairstyle</option>
+            <option value="Bridal">Bridal Hairstyle</option>
+            <option value="Semi-Bridal">Semi-Bridal Hairstyle</option>
+            <option value="Engagement">Engagement Look</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Preferred Date *</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+
+        <div class="form-group time-row">
+          <div>
+            <label for="time">Preferred Time *</label>
+            <input type="time" id="time" name="time" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Special Requests</label>
+          <textarea id="message" name="message" placeholder="Share any specific look or notes..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Confirm Booking</button>
+        
+        <!-- ✅ FIXED: Working Logout Button -->
+        <button type="button" id="logoutBtn" class="btn-logout">Logout & Book Another</button>
+        
+        <p id="bookingNote" style="margin-top:10px; text-align:center; color:#bca47e; font-size:0.9em; display:none;">
+          Logout first if you want to make another booking.
+        </p>
+      </form>
+
+      <div id="bookingResult"></div>
+    </div>
+  </div>
+
+<script>
+  // ✅ FIXED: Page load pe login check
+  window.addEventListener('load', function() {
+    const loggedIn = localStorage.getItem('loggedIn');
+    if (!loggedIn) {
+      alert('Please login first to book appointment!');
+      window.location.href = 'login.html';
+      return;
+    }
+    
+    // Date min today set karo
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').setAttribute('min', today);
+  });
+
+  // ✅ FIXED: Proper form handling
+  const bookingForm = document.getElementById('bookingForm');
+  const bookingResult = document.getElementById('bookingResult');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  bookingForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    // Get form values
+    const formData = {
+      name: document.getElementById('name').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      service: document.getElementById('service').value,
+      date: document.getElementById('date').value,
+      time: document.getElementById('time').value,
+      message: document.getElementById('message').value.trim()
+    };
+
+    // Validation
+    if (formData.name.length < 2) {
+      showResult('Name must be at least 2 characters!', 'error');
+      return;
+    }
+    if (!/^\d{10}$/.test(formData.phone)) {
+      showResult('Enter valid 10-digit phone number!', 'error');
+      return;
+    }
+    if (!formData.service || !formData.date || !formData.time) {
+      showResult('Please fill all required fields!', 'error');
+      return;
+    }
+
+    // Double booking check
+    try {
+      const checkRes = await fetch(`http://localhost:5000/check-booking?date=${formData.date}&service=${formData.service}`);
+      const checkData = await checkRes.json();
+      
+      if (checkData.booked) {
+        showResult(`❌ Already booked for ${formData.service} on ${new Date(formData.date).toLocaleDateString('en-IN')}!`, 'error');
+        return;
+      }
+    } catch (err) {
+      console.log('Double booking check failed, continuing...');
+    }
+
+    // Submit booking
+    try {
+      const res = await fetch('http://localhost:5000/booking', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        showResult(`✅ Booking confirmed! ${formData.service} on ${new Date(formData.date).toLocaleDateString('en-IN')} at ${formData.time}`, 'success');
+        bookingForm.reset();
+        logoutBtn.style.display = 'block'; // Show logout after success
+        document.getElementById('bookingNote').style.display = 'block';
+      } else {
+        showResult(`❌ ${data.message || 'Booking failed!' }`, 'error');
+      }
+    } catch (err) {
+      showResult('❌ Server error! Please check if backend is running on port 5000', 'error');
+      console.error('Booking error:', err);
+    }
+  });
+
+  // ✅ FIXED: Working logout
+  logoutBtn.addEventListener('click', function() {
+    localStorage.removeItem('loggedIn');
+    localStorage.clear(); // Clear all local data
+    alert('Logged out successfully! You can now login with different account.');
+    window.location.href = 'login.html';
+  });
+
+  // Helper function
+  function showResult(message, type) {
+    bookingResult.textContent = message;
+    bookingResult.className = type;
+    bookingResult.style.display = 'block';
+    
+    // Auto hide after 5 seconds
+    setTimeout(() => {
+      bookingResult.style.display = 'none';
+    }, 5000);
+  }
+</script>
+</body>
+</html>

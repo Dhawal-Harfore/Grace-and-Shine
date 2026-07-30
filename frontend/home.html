@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Grace & Shine | Hair Artist Booking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', 'Poppins', Arial, sans-serif;
+      background: linear-gradient(120deg, #271e17 0%, #6f4e37 70%, #14100e 100%);
+      color: #F2E9DC;
+      min-height: 100vh;
+      margin: 0;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 60px 24px;
+      background: linear-gradient(90deg, #26221c, #a98d4c 80%);
+      box-shadow: 0 4px 24px #2B211B;
+    }
+    .title-block { text-align: left; }
+    .main-title {
+      font-family: 'Lora', serif;
+      font-size: 2.6em;
+      font-weight: 700;
+      color: #FFD700;
+      letter-spacing: 1.7px;
+      margin: 0 0 4px 0;
+    }
+    .subtitle {
+      font-size: 1.1em;
+      color: #f5e1b0;
+      font-family: 'Montserrat', serif;
+      font-style: italic;
+      margin: 0;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #f8e2ba;
+      font-size: 1.02em;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(44,34,28,0.88);
+      box-shadow: 0 1px 4px #0008;
+      transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+    }
+    nav a.active,
+    nav a:hover {
+      background: #FFD700;
+      color: #171005;
+      box-shadow: 0 4px 18px #FFD70077;
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      max-width: 980px;
+      margin: 62px auto 36px auto;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 34px;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-img {
+      flex: 0 0 270px;
+      width: 270px;
+      height: 340px;
+      border-radius: 18px;
+      object-fit: cover;
+      box-shadow: 0 2px 22px #e5b07a55;
+      background: #fff;
+    }
+    .hero-content {
+      flex: 1;
+      background: #2B211B;
+      border-radius: 18px;
+      padding: 48px 38px;
+      box-shadow: 0 8px 28px #bc906422;
+      text-align: left;
+    }
+    .hero-content h1 {
+      font-family: 'Lora', serif;
+      color: #F3C46A;
+      font-size: 2.1em;
+      margin-bottom: 14px;
+    }
+    .hero-content p {
+      font-family: 'Montserrat', 'Poppins', Arial, sans-serif;
+      color: #dbcdb1;
+      font-size: 1.13em;
+      margin-bottom: 22px;
+    }
+    .hero-content .btn {
+      background: linear-gradient(90deg, #FFD700 10%, #bc9064 90%);
+      color: #201810;
+      border: none;
+      border-radius: 11px;
+      padding: 13px 32px;
+      font-size: 1.14em;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: bold;
+      box-shadow: 0 6px 20px #bc906477;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .hero-content .btn:hover {
+      background: linear-gradient(90deg, #bc9064 40%, #FFD700 100%);
+      color: #FdE9CD;
+      box-shadow: 0 12px 27px #2b211b77;
+    }
+
+    /* SERVICES */
+    .services {
+      margin: 30px auto;
+      max-width: 1040px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+    }
+    .service-card {
+      background: #1c1410;
+      border: 1.5px solid #bc9064;
+      border-radius: 24px;
+      padding: 26px 22px 30px;
+      text-align: center;
+      box-shadow: 0 1px 14px #bc906433;
+      min-width: 260px;
+      max-width: 320px;
+      color: #ecdcbc;
+      font-family: 'Montserrat',sans-serif;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px #e5b07a66;
+      background: #211C18;
+    }
+    .service-card img {
+      width: 80%;
+      height: 190px;
+      border-radius: 18px;
+      object-fit: cover;
+      box-shadow: 0 4px 22px rgba(0,0,0,0.55);
+      background: #FAF2E6;
+      margin-bottom: 16px;
+    }
+    .service-card h3 {
+      margin: 6px 0 10px 0;
+      color: #ffd700;
+      font-family: 'Lora',serif;
+      font-size: 1.25em;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+    }
+    .service-card p {
+      margin: 0;
+      color: #dacbb3;
+      font-size: .98em;
+    }
+
+    footer {
+      background: #171005;
+      color: #FFD700;
+      padding: 36px 0 13px 0;
+      border-top-left-radius: 27px;
+      border-top-right-radius: 27px;
+      text-align: center;
+      font-size: 1.08em;
+      margin-top: 52px;
+      box-shadow: 0 -4px 18px #bc906455;
+    }
+
+    @media (max-width: 900px) {
+      .services { gap: 18px; }
+      .service-card { min-width: 90vw; }
+      .service-card img { width: 180px; height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-block">
+      <div class="main-title">Grace & Shine</div>
+      <div class="subtitle">Hairmakeoverby Nishi</div>
+    </div>
+    <nav>
+      <a href="home.html" class="active">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="login.html">Login</a>
+      <!-- Booking login‑check ke through -->
+     <a href="#" onclick="goToBooking()">Booking</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="feedback.html">Feedback</a>
+    </nav>
+  </header>
+
+  <section class="hero-section">
+    <img class="hero-img" src="./images/banner1.png" alt="Bridal Styling">
+    <div class="hero-content">
+      <h1>Modern, Luxury Hair Styling</h1>
+      <p>
+        Expert freelance hair artist for your most memorable days.
+        Book bridal buns, glamorous curls and perfect party looks with Grace & Shine by Nishi.
+      </p>
+      <!-- Book Now bhi same function use karega -->
+      <button class="btn" id="heroBookBtn">Book Now</button>
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="service-card">
+      <img src="./images/hair.png" alt="Hair">
+      <h3>Bridal Styling</h3>
+      <p>Elegant, flawless updos for weddings.</p>
+    </div>
+    <div class="service-card">
+      <img src="./images/curls.png" alt="Curls">
+      <h3>Glamorous Curls</h3>
+      <p>Bouncy, beautiful party curls.</p>
+    </div>
+    <div class="service-card">
+      <img src="images/party.png" alt="Party">
+      <h3>Professional Looks</h3>
+      <p>Classy, ready‑for‑any‑event finishes.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2025 Grace & Shine | hairmakeoverby nishi</div>
+  </footer>
+<script>
+  // Booking open karne se pehle login check
+  function goToBooking() {
+    const loggedIn = localStorage.getItem('loggedIn');
+
+    if (!loggedIn) {
+      alert('First login to your account, then you can book your appointment.');
+      window.location.href = 'login.html';
+    } else {
+      window.location.href = 'booking.html';
+    }
+  }
+
+  // Hero "Book Now" button bhi wahi function use kare
+  const heroBtn = document.getElementById('heroBookBtn');
+  if (heroBtn) {
+    heroBtn.addEventListener('click', goToBooking);
+  }
+</script>
+</body>
+</html>

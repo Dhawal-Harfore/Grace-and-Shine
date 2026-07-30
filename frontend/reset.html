@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reset Password - Grace & Shine</title>
+</head>
+<body>
+  <h2>Reset Password</h2>
+
+  <form id="resetForm">
+    <label>User ID</label>
+    <input type="text" id="userId" required />
+
+    <label>Reset Token</label>
+    <input type="text" id="token" required />
+
+    <label>New Password</label>
+    <input type="password" id="newPassword" required />
+
+    <button type="submit">Reset Password</button>
+  </form>
+
+  <p id="resetMessage"></p>
+
+  <script>
+    const form = document.getElementById('resetForm');
+    const msg  = document.getElementById('resetMessage');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const userId      = document.getElementById('userId').value.trim();
+      const token       = document.getElementById('token').value.trim();
+      const newPassword = document.getElementById('newPassword').value.trim();
+
+      try {
+        const res = await fetch('http://localhost:5000/reset-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId, token, newPassword }),
+        });
+
+        const data = await res.json();
+        msg.textContent = data.message || 'Something happened.';
+
+        if (res.ok) {
+          // optional: 2–3 sec ke baad login page pe redirect
+          setTimeout(() => {
+            window.location.href = 'login.html';
+          }, 2000);
+        }
+      } catch (err) {
+        console.error(err);
+        msg.textContent = 'Error contacting server.';
+      }
+    });
+  </script>
+</body>
+</html>

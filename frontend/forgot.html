@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Forgot Password · Grace & Shine</title>
+
+  <!-- Montserrat font (same as login) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #5a361d 0, #1a100b 55%, #0b0604 100%);
+      color: #fbead4;
+    }
+
+    .card {
+      width: 380px;
+      padding: 32px 28px 28px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #1f130d 0%, #2b1810 45%, #3c2214 100%);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+    }
+
+    .card-header {
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #ffd447;
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 0.9rem;
+      color: #f5d8b7;
+      opacity: 0.9;
+    }
+
+    form {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .input-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input[type='email'] {
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid #4c3524;
+      background: #130b07;
+      color: #fbead4;
+      outline: none;
+      font-size: 0.95rem;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+
+    input[type='email']::placeholder {
+      color: #8b6d55;
+    }
+
+    input[type='email']:focus {
+      border-color: #ffd447;
+      box-shadow: 0 0 0 1px rgba(255, 212, 71, 0.4);
+    }
+
+    .btn-primary {
+      margin-top: 4px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #ffd447 0%, #f2a94a 50%, #ffcf6a 100%);
+      color: #2b1810;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.98rem;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .message {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      min-height: 18px;
+    }
+
+    .message.success {
+      color: #8be18b;
+    }
+
+    .message.error {
+      color: #ff9797;
+    }
+
+    .back-link {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      text-align: center;
+      color: #f5d8b7;
+    }
+
+    .back-link a {
+      color: #ffd447;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link a:hover {
+      color: #ffe58a;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Forgot Password</div>
+      <p class="card-subtitle">
+        Enter your registered email and get a secure reset link for your Grace & Shine account.
+      </p>
+    </div>
+
+    <form id="forgotForm">
+      <div class="input-box">
+        <label for="email">Email address</label>
+        <input
+          type="email"
+          id="email"
+          required
+          placeholder="you@example.com"
+        />
+      </div>
+
+      <button type="submit" class="btn-primary">Generate reset link</button>
+    </form>
+
+    <p id="forgotMessage" class="message"></p>
+
+    <p class="back-link">
+      Remembered your password?
+      <a href="login.html">Back to login</a>
+    </p>
+  </div>
+
+  <script>
+    const form = document.getElementById('forgotForm');
+    const msg = document.getElementById('forgotMessage');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = '';
+      msg.className = 'message';
+
+      const email = document.getElementById('email').value.trim();
+
+      try {
+        const res = await fetch('http://localhost:5000/forgot-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+
+        const data = await res.json();
+
+        msg.textContent = data.message || 'If this email exists, we have created a reset link.';
+        msg.classList.add(res.ok ? 'success' : 'error');
+
+        console.log('Reset token demo:', data.resetToken, 'userId:', data.userId);
+      } catch (err) {
+        console.error(err);
+        msg.textContent = 'Error contacting server.';
+        msg.classList.add('error');
+      }
+    });
+  </script>
+</body>
+</html>

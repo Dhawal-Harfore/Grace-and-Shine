@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin All Bookings - Grace & Shine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: linear-gradient(120deg, #271e17 0%, #6f4e37 70%, #14100e 100%);
+      color: #F2E9DC;
+      min-height: 100vh;
+    }
+    
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 60px 24px;
+      background: linear-gradient(90deg, #26221c, #a98d4c 80%);
+      box-shadow: 0 4px 24px #2B211B;
+    }
+    
+    .title-block { text-align: left; }
+    .main-title {
+      font-family: 'Lora', serif;
+      font-size: 2.6em;
+      font-weight: 700;
+      color: #FFD700;
+      letter-spacing: 1.7px;
+      margin: 0 0 4px 0;
+    }
+    .subtitle {
+      font-size: 1.1em;
+      color: #f5e1b0;
+      font-style: italic;
+      margin: 0;
+    }
+    
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #f8e2ba;
+      font-size: 1.02em;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(44,34,28,0.88);
+      box-shadow: 0 1px 4px #0008;
+      transition: all 0.16s;
+      position: relative;
+    }
+    nav a.active {
+      background: #FFD700;
+      color: #171005;
+      box-shadow: 0 4px 18px #FFD70077;
+    }
+    nav a:hover { background: #FFD700; color: #171005; }
+
+    .page-wrapper {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    .admin-title {
+      font-family: 'Lora', serif;
+      color: #FFD700;
+      text-align: center;
+      font-size: 2.5em;
+      margin-bottom: 40px;
+      text-shadow: 0 2px 10px rgba(255,215,0,0.3);
+    }
+    
+    .booking-container {
+      background: #2B211B;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 40px #bc906444;
+      border: 2px solid rgba(255,215,0,0.2);
+    }
+    
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    
+    .table-title {
+      font-family: 'Lora', serif;
+      color: #FFD700;
+      font-size: 2em;
+      margin: 0;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #1c1410;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+    
+    th {
+      background: linear-gradient(90deg, #8b5a2b, #a67c00);
+      padding: 18px 12px;
+      text-align: left;
+      font-weight: 700;
+      color: #F2E9DC;
+      position: sticky; top: 0;
+    }
+    
+    td {
+      padding: 18px 12px;
+      border-bottom: 1px solid rgba(188,144,100,0.2);
+    }
+    
+    tr:hover {
+      background: rgba(139,90,43,0.1);
+    }
+    
+    .service-badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9em;
+      background: rgba(255,215,0,0.2);
+      border: 1px solid #FFD700;
+      color: #FFD700;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 60px;
+      color: #bca47e;
+      font-size: 1.2em;
+    }
+    
+    @media (max-width: 900px) {
+      header { flex-direction: column; align-items: flex-start; padding: 20px; }
+      nav { flex-wrap: wrap; justify-content: center; width: 100%; gap: 10px; }
+      .page-wrapper { padding: 20px 15px; }
+      table { font-size: 0.9em; }
+      th, td { padding: 12px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-block">
+      <div class="main-title">Grace & Shine</div>
+      <div class="subtitle">Hairmakeover by Nishi</div>
+    </div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="login.html">Login</a>
+      <a href="booking.html">Booking</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="admin-booking.html"class="active">Admin Bookings</a>
+    </nav>
+  </header>
+
+  <div class="page-wrapper">
+    <h1 class="admin-title">All Bookings</h1>
+    
+    <div class="booking-container">
+      <div class="table-header">
+        <h2 class="table-title">All Bookings</h2>
+      </div>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Service</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Special Requests</th>
+          </tr>
+        </thead>
+        <tbody id="bookingsTable">
+          <tr>
+            <td colspan="6" class="loading">Loading bookings from database...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Load bookings on page load
+    window.addEventListener('load', loadBookings);
+    
+    async function loadBookings() {
+      try {
+        const tableBody = document.getElementById('bookingsTable');
+        tableBody.innerHTML = '<tr><td colspan="6" class="loading">🔄 Loading bookings...</td></tr>';
+        
+        const response = await fetch('http://localhost:5000/bookings');
+        const bookings = await response.json();
+        
+        if (bookings.length === 0) {
+          tableBody.innerHTML = '<tr><td colspan="6" class="loading">📭 No bookings found</td></tr>';
+          return;
+        }
+        
+        tableBody.innerHTML = bookings.map(booking => `
+          <tr>
+            <td><strong>${booking.name || 'N/A'}</strong></td>
+            <td>${booking.phone || 'N/A'}</td>
+            <td><span class="service-badge">${booking.service || 'N/A'}</span></td>
+            <td>${new Date(booking.date).toLocaleDateString('en-IN') || 'N/A'}</td>
+            <td>${booking.time || 'N/A'}</td>
+            <td>${booking.message || '-'}</td>
+          </tr>
+        `).join('');
+        
+      } catch (error) {
+        console.error('Error loading bookings:', error);
+        document.getElementById('bookingsTable').innerHTML = 
+          '<tr><td colspan="6" class="loading" style="color:#ff6b6b;">❌ Server Error! Check backend on port 5000</td></tr>';
+      }
+    }
+    
+    // Auto refresh every 30 seconds
+    setInterval(loadBookings, 30000);
+  </script>
+</body>
+</html>

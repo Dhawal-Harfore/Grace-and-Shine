@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us - Grace & Shine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: linear-gradient(120deg, #271e17 0%, #6f4e37 70%, #14100e 100%);
+      color: #F2E9DC;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 60px 24px;
+      background: linear-gradient(90deg, #26221c, #a98d4c 80%);
+      box-shadow: 0 4px 24px #2B211B;
+    }
+    .title-block { text-align: left; }
+    .main-title {
+      font-family: 'Lora', serif;
+      font-size: 2.6em;
+      font-weight: 700;
+      color: #FFD700;
+      letter-spacing: 1.7px;
+      margin: 0 0 4px 0;
+    }
+    .subtitle {
+      font-size: 1.1em;
+      color: #f5e1b0;
+      font-family: 'Montserrat', serif;
+      font-style: italic;
+      margin: 0;
+    }
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #f8e2ba;
+      font-size: 1.02em;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(44,34,28,0.88);
+      box-shadow: 0 1px 4px #0008;
+      transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+    }
+    nav a.active,
+    nav a:hover {
+      background: #FFD700;
+      color: #171005;
+      box-shadow: 0 4px 18px #FFD70077;
+    }
+
+    /* PAGE LAYOUT */
+    .page-wrapper {
+      flex: 1;
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+      gap: 40px;
+    }
+    .about-card {
+      background: #2B211B;
+      border-radius: 22px;
+      padding: 38px 34px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+    }
+    .about-title {
+      font-family: 'Lora', serif;
+      font-size: 2.1em;
+      color: #F3C46A;
+      margin: 0 0 14px;
+    }
+    .about-sub {
+      font-size: 1.02em;
+      color: #dbcdb1;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+    .about-sub span {
+      color: #FFD700;
+      font-weight: 600;
+    }
+
+    /* CONTACT STRIP */
+    .about-contact {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(17,10,6,0.8);
+      box-shadow: 0 0 18px rgba(0,0,0,0.55);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      align-items: center;
+      font-size: 0.95em;
+    }
+    .about-contact span {
+      color: #f5e1c0;
+    }
+    .about-contact a {
+      color: #FFD700;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .about-contact a:hover {
+      text-decoration: underline;
+    }
+    .ig-icon {
+      height: 18px;
+      vertical-align: middle;
+      margin-right: 6px;
+      border-radius: 4px;
+    }
+
+    /* SIDE PANEL */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .stat-card {
+      background: #1c1410;
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,215,0,0.25);
+    }
+    .stat-number {
+      font-size: 1.9em;
+      font-weight: 700;
+      color: #FFD700;
+      font-family: 'Lora', serif;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 0.9em;
+      color: #e1d0aa;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+    .nishi-card {
+      background: radial-gradient(circle at top left, #f3c46a22 0%, #1a120c 55%, #120c08 100%);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,215,0,0.3);
+    }
+    .nishi-name {
+      font-family: 'Lora', serif;
+      color: #FFD700;
+      font-size: 1.4em;
+      margin: 0 0 4px;
+    }
+    .nishi-role {
+      font-size: 0.9em;
+      color: #e5d4b6;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .nishi-text {
+      font-size: 0.95em;
+      color: #dbcdb1;
+      line-height: 1.6;
+    }
+
+    /* FOOTER (optional, same contact again) */
+    footer {
+      background: #171005;
+      color: #FFD700;
+      padding: 12px 20px;
+      box-shadow: 0 -4px 18px rgba(0,0,0,0.5);
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.95em;
+    }
+    .footer-text a {
+      color: #FFD700;
+      text-decoration: none;
+    }
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+    .ig-icon-footer {
+      height: 18px;
+      vertical-align: middle;
+      margin-right: 6px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 900px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 18px;
+      }
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+      }
+      .page-wrapper {
+        grid-template-columns: 1fr;
+        margin: 28px auto 32px;
+      }
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .about-contact {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="title-block">
+      <div class="main-title">Grace & Shine</div>
+      <div class="subtitle">Hairmakeoverby Nishi</div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="login.html">Login</a>
+      <a href="#" onclick="goToBooking()">Booking</a>
+      <a href="about.html" class="active">About Us</a>
+      <a href="feedback.html">Feedback</a>
+    </nav>
+  </header>
+
+  <!-- ABOUT CONTENT -->
+  <div class="page-wrapper">
+    <section class="about-card">
+      <h1 class="about-title">Welcome to Hair Makeover by Nishi</h1>
+      <p class="about-sub">
+        Hair Makeover by Nishi is founded and run by <span>Nishi Chhabda</span>, a passionate hairstylist who believes that every special occasion deserves a perfect look.
+      </p>
+      <p class="about-sub">
+        As a solo artist, Nishi pours her heart into every hairstyle she creates — from graceful updos to trendy curls and chic bridal looks. Her approach is simple: understand your personality, enhance your natural beauty, and give you a hairstyle that makes you feel confident and unforgettable.
+      </p>
+      <p class="about-sub">
+        With a deep love for creativity and detail, Nishi focuses exclusively on hairstyling services, so every client receives personalized attention, thoughtful styling guidance, and a flawless, camera‑ready finish.
+      </p>
+
+      <!-- CONTACT STRIP -->
+      <div class="about-contact">
+        <span>
+          Call / WhatsApp:
+          <a href="tel:+917024616484">+91 70246 16484</a>
+        </span>
+        <span>
+          Followus:
+          <a href="https://www.instagram.com/hairmakeoverby_nishi?igsh=MWg0a2h1eWJzenpqag==" target="_blank">
+            <img src="./images/instalogo.png" alt="Instagram" class="ig-icon">
+            @hairmakeoverby_nishi
+          </a>
+        </span>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">300+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+      </div>
+
+      <div class="nishi-card">
+        <h2 class="nishi-name">Nishi Chhabda</h2>
+        <div class="nishi-role">Founder · Hair Artist</div>
+        <p class="nishi-text">
+          Over the past three years, Nishi has refined her craft by styling brides, bridesmaids and party‑ready clients across dozens of celebrations. She blends modern trends with timeless elegance so your style feels fresh today and classic in photos years from now.
+        </p>
+        <p class="nishi-text">
+          Every appointment is a one‑on‑one, relaxed experience where your ideas are heard and your features are carefully considered to create a hairstyle that truly reflects you.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+</body>
+</html>
